@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semai Ventures: website and brand identity · Beza Amsalu</title>
+<meta name="description" content="How I designed and built the website and brand identity for Semai Ventures, an advisory firm bridging global capital and local changemakers across emerging markets.">
+<meta property="og:title" content="Semai Ventures: website and brand identity">
+<meta property="og:description" content="A case study by Beza Amsalu: logo, brand system and a React website for an emerging-markets advisory firm.">
+<meta property="og:image" content="https://beza4598.github.io/projects/semai/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: #000;
+    font-family: "Roboto Mono", monospace;
+    font-size: 16px;
+    line-height: 20px;
+  }
+  main {
+    max-width: 672px;
+    margin: 0 auto;
+    padding: 12px 16px 48px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+  }
+  p { margin: 0 0 16px; }
+  a {
+    color: #000;
+    text-decoration: none;
+    background: #ebebeb;
+  }
+  a:hover { background: var(--hover, #d6e4ff); }
+  a.current { background: #dddddd; }
+
+  /* full-width bar, like "→ Here's a copy of my resume" */
+  a.bar {
+    display: flex;
+    background: #dddddd;
+    margin: 0 0 16px;
+  }
+  a.bar + a.bar { margin-top: -8px; }
+  a.bar .arrow {
+    display: block;
+    width: 29px;
+    height: 20px;
+    background: #bababa;
+    flex: none;
+  }
+  a.bar .label { padding-left: 1ch; }
+  a.bar:hover { background: var(--hover, #d6e4ff); }
+  a.bar:hover .arrow { background: var(--hover-dark, #a9c4f2); }
+
+  h1, h2 { font-size: 16px; line-height: 20px; margin: 0 0 16px; }
+  h1 { font-weight: 500; }
+  h2 { font-weight: 500; margin-top: 40px; }
+  h2::before { content: "## "; color: #9a9a9a; }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0 2ch;
+    margin: 0 0 16px;
+  }
+  dt { color: #6b6b6b; }
+  dd { margin: 0; }
+
+  /* Pictures may run wider than the text column on large screens. */
+  figure {
+    margin: 24px 0 24px 50%;
+    width: min(1000px, calc(100vw - 32px));
+    transform: translateX(-50%);
+  }
+  figure.narrow { width: 100%; margin-left: 0; transform: none; }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #e2e2e2;
+  }
+  figure.bare img { border: 0; }
+  figcaption {
+    max-width: 672px;
+    margin: 8px auto 0;
+    padding: 0 0;
+    color: #6b6b6b;
+    font-size: 14px;
+    line-height: 18px;
+  }
+  figure.narrow figcaption { margin-left: 0; }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .phones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .phones img { border-radius: 18px; border: 1px solid #d0d0d0; }
+  @media (max-width: 600px) {
+    .pair { grid-template-columns: 1fr; }
+    .phones { gap: 8px; }
+    .phones img { border-radius: 10px; }
+  }
+  .note { color: #6b6b6b; font-size: 14px; line-height: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="index.html#top" id="top">bezaamsalu</a>
+    <nav>
+      <a href="index.html#about">About</a>
+      <a href="index.html#projects" class="current">Projects</a>
+      <a href="index.html#interests">Interests</a>
+      <a href="mailto:bezaaa5@gmail.com">Contact</a>
+    </nav>
+  </header>
+
+  <h1>Semai Ventures: website and brand identity</h1>
+  <p>A new website and brand identity for Semai Ventures, an advisory firm in Washington, DC that brings global capital and local changemakers together across Africa and other emerging markets.</p>
+
+  <dl>
+    <dt>Role</dt><dd>Design and front-end engineering</dd>
+    <dt>Year</dt><dd>2026</dd>
+    <dt>Scope</dt><dd>Logo, brand system, website, email signature, slide template</dd>
+    <dt>Built with</dt><dd>React, Vite</dd>
+    <dt>Status</dt><dd>Self-initiated concept for the firm</dd>
+  </dl>
+
+  <a class="bar" href="https://claude.ai/artifact/T7sGzoYX2ahuGpUDBswUa8" target="_blank" rel="noopener">
+    <svg class="arrow" width="29" height="20" viewBox="0 0 29 20" aria-hidden="true"><path d="M7 8.75H18" stroke="#000" stroke-width="1.1"/><path d="M17.5 6.6L22 8.75L17.5 10.9Z" fill="#000"/></svg><span class="label">See every page and board on the design canvas</span>
+  </a>
+  <a class="bar" href="https://github.com/Beza4598/semai" target="_blank" rel="noopener">
+    <svg class="arrow" width="29" height="20" viewBox="0 0 29 20" aria-hidden="true"><path d="M7 8.75H18" stroke="#000" stroke-width="1.1"/><path d="M17.5 6.6L22 8.75L17.5 10.9Z" fill="#000"/></svg><span class="label">Read the code on GitHub</span>
+  </a>
+
+  <figure>
+    <img src="projects/semai/hero.jpg" width="1800" height="1125" alt="The Semai Ventures homepage: the headline 'Bridging global capital and local changemakers' above a farmer in a wheat field, printed in sky-blue halftone.">
+    <figcaption>The homepage. The photograph is printed as a sky-blue halftone, the treatment every photo on the site shares.</figcaption>
+  </figure>
+
+  <h2>The brief</h2>
+  <p>Semai Ventures is led by Mimi Alemayehou, who spent nearly 30 years in international finance and development, including senior roles at OPIC, the African Development Bank and Mastercard. Her clients are investors, development banks, foundations and companies, people who decide in seconds whether a firm is credible.</p>
+  <p>I set out to make a small firm read like an institution these clients would trust, without losing the warmth of a founder-led practice. Restraint did most of the work: one typeface for text, one accent colour, real photography from the markets the firm serves, and no dead ends.</p>
+
+  <h2>The idea: sky</h2>
+  <p>Semai is Amharic for sky. That gave the identity one colour, a clear sky blue, which carries everything from the period at the end of the wordmark to the glow lines between sections and the print on every photograph. The rest of the palette stays out of its way: ink, white, a pale mist and graphite.</p>
+  <figure>
+    <img src="projects/semai/type-and-colour.jpg" width="1800" height="1400" loading="lazy" alt="Type and colour board: Archivo specimens at each size and six colour swatches from ink to graphite.">
+    <figcaption>Type and colour. Archivo for all text, set wide for headlines; sky in two strengths, one for marks and one for text that passes contrast on white.</figcaption>
+  </figure>
+
+  <h2>One print for every photograph</h2>
+  <p>The firm's photos came from different sources, cameras and light. Printing them all as a halftone in the accent colour turns them into one family and keeps the pages light. It's done in CSS: a grayscale image under a dot screen, then blend modes for the colour. The climate section flips the same print onto a dark ground.</p>
+  <figure>
+    <div class="pair">
+      <img src="projects/semai/hero-tower.jpg" width="1800" height="1125" loading="lazy" alt="Second hero backdrop: a telecom tower printed in sky blue.">
+      <img src="projects/semai/climate.jpg" width="1800" height="830" loading="lazy" alt="Climate and energy section: wind turbines printed in reverse on graphite.">
+    </div>
+    <figcaption>The hero's second backdrop, switched with small dashes, and the climate feature in reverse.</figcaption>
+  </figure>
+
+  <h2>The logo</h2>
+  <p>The mark is a radiant shield: a disc with a cut-out centre, ringed by rays. It always appears in one colour, so it works in print, embroidery or engraving as well as on screen.</p>
+  <p>The wordmark took the longest. It started as a one-line wordmark in the site's sans serif, which was clean but felt generic. A classical serif fixed the tone, but the first one still looked machine-made. So I put seven serifs side by side, each set three ways, and chose Marcellus in two lines. Its lettering comes from Roman inscriptions, which gives the name some age and weight.</p>
+  <figure class="bare">
+    <img src="projects/semai/wordmark-evolution.png" width="1600" height="354" loading="lazy" alt="Three versions of the wordmark: Archivo on one line, Source Serif 4 on one line, and the final Marcellus on two lines.">
+    <figcaption>How the wordmark changed.</figcaption>
+  </figure>
+  <figure>
+    <img src="projects/semai/logo-type-explorations.jpg" width="1800" height="1852" loading="lazy" alt="Board of seven serif typefaces, each shown on one line, on two lines and stacked.">
+    <figcaption>The exploration board: seven serifs, each on one line, on two lines and stacked.</figcaption>
+  </figure>
+  <p>The rays started as straight lines. Turning them into droplets ties the mark back to the name, rain from the sky, and softens it. In the footer, a light runs clockwise around the droplets, the only place the logo moves.</p>
+  <figure class="narrow bare">
+    <img src="projects/semai/rays-to-droplets.png" width="1280" height="694" loading="lazy" alt="The shield with straight rays beside the final version with droplets.">
+  </figure>
+  <figure>
+    <img src="projects/semai/shield-system.jpg" width="1800" height="1350" loading="lazy" alt="The shield in sky, ink, reversed and white on sky, at small sizes and in lockups with the wordmark.">
+    <figcaption>The shield system: four one-colour treatments, a fuller version for small sizes, and the lockups.</figcaption>
+  </figure>
+
+  <h2>The website</h2>
+  <p>The homepage answers three questions in order: who the firm is, what it does, and whether serious people work with it. A short introduction sits over a line drawing of African skylines, followed by the three practice areas, the climate example, the clients, and a link to meet the founder.</p>
+  <figure>
+    <img src="projects/semai/about-teaser.jpg" width="1800" height="1190" loading="lazy" alt="The introduction section with a fine line drawing of African landmarks and skylines.">
+    <figcaption>The introduction. The skyline draws itself in, then a light runs along the roofline.</figcaption>
+  </figure>
+  <figure>
+    <img src="projects/semai/services.jpg" width="1800" height="1209" loading="lazy" alt="Services section: a statement about the firm's approach and three practice areas set as quiet rows.">
+    <figcaption>What the firm does: three practice areas set as rows rather than cards.</figcaption>
+  </figure>
+  <figure>
+    <img src="projects/semai/founder-band.jpg" width="1800" height="390" loading="lazy" alt="'Meet our founder' band with the shield printed into a dotted ground.">
+    <img src="projects/semai/footer.jpg" width="1800" height="675" loading="lazy" alt="The two-tone graphite footer with contacts, newsletter and the logo." style="border-top: 0">
+    <figcaption>The founder band and the footer, where the shield's light chase runs.</figcaption>
+  </figure>
+
+  <h2>Built for trust</h2>
+  <p>Once the design felt finished, I reviewed it as an investor weighing an advisory mandate would. That review found things that cost trust: privacy and terms links that went nowhere, a newsletter that didn't send, and a generic inbox as the only contact.</p>
+  <p>So I added a contact page whose form routes each enquiry by topic, careers to the recruiting inbox and everything else to the main one, plus a privacy policy and terms that make clear the site is information, not investment advice. Later I simplified the menu to About, Services, Clients and Contact, and moved the firm's story, the founder and the values onto one About page.</p>
+  <figure>
+    <div class="pair">
+      <img src="projects/semai/contact.jpg" width="1800" height="1125" loading="lazy" alt="Contact page with an enquiry form and direct contacts.">
+      <img src="projects/semai/about-page.jpg" width="1800" height="875" loading="lazy" alt="The top of the About page.">
+    </div>
+    <figcaption>The contact page and the About page.</figcaption>
+  </figure>
+
+  <h2>Phones and four languages</h2>
+  <p>On a phone the menu folds into a full-screen panel, and the hero photo drops below the headline so the message lands first. The homepage also reads in English, Arabic, Chinese and Japanese. Arabic flips the whole layout to right to left; the arrows flip with it, but the logo never does.</p>
+  <figure>
+    <div class="phones">
+      <img src="projects/semai/phone-home.jpg" width="780" height="1688" loading="lazy" alt="The homepage on a phone.">
+      <img src="projects/semai/phone-menu.jpg" width="780" height="1688" loading="lazy" alt="The open menu on a phone, with language options.">
+      <img src="projects/semai/phone-contact.jpg" width="780" height="1688" loading="lazy" alt="The contact form on a phone.">
+    </div>
+  </figure>
+  <figure>
+    <img src="projects/semai/hero-arabic.jpg" width="1800" height="1125" loading="lazy" alt="The homepage in Arabic, laid out right to left.">
+    <figcaption>The homepage in Arabic.</figcaption>
+  </figure>
+
+  <h2>Beyond the website</h2>
+  <p>An identity has to survive everyday tools. I made an email signature for every employee, built from tables and inline styles so it holds up in Gmail, Outlook and Apple Mail, with full, reply and dark-mode versions. There's also a PowerPoint template with layouts for sections, practice areas, charts and tables.</p>
+  <figure>
+    <img src="projects/semai/email-signature.jpg" width="1800" height="1275" loading="lazy" alt="Email signature board in full, reply and dark-mode versions.">
+    <figcaption>The email signature.</figcaption>
+  </figure>
+
+  <h2>Building it</h2>
+  <p>The site is a React app built with Vite and React Router: five pages, one component per homepage section, and the copy for all four languages in one file. The shield and skyline are inline SVG taken straight from the design files, and the halftone print is pure CSS. Before calling it done, I compared every page against the design at desktop and phone widths and wrote 30 browser tests covering the menu, the languages, the forms and the links. It deploys as a static site.</p>
+
+  <h2>What I took from it</h2>
+  <p>Restraint reads as confidence: most of what made the site feel premium was taking things away. Reviewing the work as the client's own audience would, rather than as its designer, found the problems that mattered most. And for something as personal as a logo, putting the options side by side beat describing them.</p>
+
+  <p class="note">A concept made for Semai Ventures; it is not the firm's live website. Photography: African Development Bank (wheat field) and MIGA (wind farm). Client logos are left out of these images.</p>
+
+  <a class="bar" href="index.html#projects">
+    <svg class="arrow" width="29" height="20" viewBox="0 0 29 20" aria-hidden="true" style="transform: scaleX(-1)"><path d="M7 8.75H18" stroke="#000" stroke-width="1.1"/><path d="M17.5 6.6L22 8.75L17.5 10.9Z" fill="#000"/></svg><span class="label">Back to projects</span>
+  </a>
+
+  <p id="contact">Find me on <a href="https://x.com/bezaamsaluu" target="_blank" rel="noopener">Twitter</a>, <a href="https://github.com/Beza4598" target="_blank" rel="noopener">GitHub</a> and <a href="https://www.linkedin.com/in/bezaamsalu" target="_blank" rel="noopener">LinkedIn</a>, or email me at bezaaa5 at gmail dot com.</p>
+</main>
+<script>
+  // a new random pastel hover color every time you hover a link
+  document.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('mouseenter', function () {
+      var h = Math.floor(Math.random() * 360);
+      a.style.setProperty('--hover', 'hsl(' + h + ', 85%, 87%)');
+      a.style.setProperty('--hover-dark', 'hsl(' + h + ', 60%, 72%)');
+    });
+  });
+</script>
+</body>
+</html>
