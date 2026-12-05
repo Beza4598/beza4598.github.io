@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memen: brand identity and website · Beza Amsalu</title>
+<meta name="description" content="How I built the brand and online shop for Memen, the Ethiopian leather bag company I co-founded.">
+<meta property="og:title" content="Memen: brand identity and website">
+<meta property="og:description" content="A case study by Beza Amsalu: wordmark, visual system and a custom Shopify shop for a leather bag company made in Ethiopia.">
+<meta property="og:image" content="https://beza4598.github.io/projects/memen/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: #000;
+    font-family: "Roboto Mono", monospace;
+    font-size: 16px;
+    line-height: 20px;
+  }
+  main {
+    max-width: 672px;
+    margin: 0 auto;
+    padding: 12px 16px 48px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+  }
+  p { margin: 0 0 16px; }
+  a {
+    color: #000;
+    text-decoration: none;
+    background: #ebebeb;
+  }
+  a:hover { background: var(--hover, #d6e4ff); }
+  a.current { background: #dddddd; }
+
+  /* full-width bar, like "→ Here's a copy of my resume" */
+  a.bar {
+    display: flex;
+    background: #dddddd;
+    margin: 0 0 16px;
+  }
+  a.bar + a.bar { margin-top: -8px; }
+  a.bar .arrow {
+    display: block;
+    width: 29px;
+    height: 20px;
+    background: #bababa;
+    flex: none;
+  }
+  a.bar .label { padding-left: 1ch; }
+  a.bar:hover { background: var(--hover, #d6e4ff); }
+  a.bar:hover .arrow { background: var(--hover-dark, #a9c4f2); }
+
+  h1, h2 { font-size: 16px; line-height: 20px; margin: 0 0 16px; }
+  h1 { font-weight: 500; }
+  h2 { font-weight: 500; margin-top: 40px; }
+  h2::before { content: "## "; color: #9a9a9a; }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0 2ch;
+    margin: 0 0 16px;
+  }
+  dt { color: #6b6b6b; }
+  dd { margin: 0; }
+
+  /* Pictures may run wider than the text column on large screens. */
+  figure {
+    margin: 24px 0 24px 50%;
+    width: min(1000px, calc(100vw - 32px));
+    transform: translateX(-50%);
+  }
+  figure.narrow { width: 100%; margin-left: 0; transform: none; }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #e2e2e2;
+  }
+  figure.bare img { border: 0; }
+  figcaption {
+    max-width: 672px;
+    margin: 8px auto 0;
+    padding: 0 0;
+    color: #6b6b6b;
+    font-size: 14px;
+    line-height: 18px;
+  }
+  figure.narrow figcaption { margin-left: 0; }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .phones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .phones img { border-radius: 18px; border: 1px solid #d0d0d0; }
+  @media (max-width: 600px) {
+    .pair { grid-template-columns: 1fr; }
+    .phones { gap: 8px; }
+    .phones img { border-radius: 10px; }
+  }
+  .note { color: #6b6b6b; font-size: 14px; line-height: 18px; }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin: 24px 0;
+  }
+  .swatch span { display: block; }
+  .swatch .chip { height: 72px; margin-bottom: 8px; }
+  .swatch .name { font-size: 14px; line-height: 18px; }
+  .swatch .hex { font-size: 12px; line-height: 16px; color: #6b6b6b; }
+  @media (max-width: 600px) {
+    .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .split {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 600px) { .split { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="index.html#top" id="top">bezaamsalu</a>
+    <nav>
+      <a href="index.html#about">About</a>
+      <a href="index.html#projects" class="current">Projects</a>
+      <a href="index.html#interests">Interests</a>
+      <a href="mailto:bezaaa5@gmail.com">Contact</a>
+    </nav>
+  </header>
+
+  <h1>Memen: brand identity and website</h1>
+  <p>Memen is the leather bag company I co-founded. Our bags are made by hand in Ethiopia, and a portion of what we earn supports organisations helping women and children, especially the Hamlin Fistula Foundation in Addis Ababa. I built the brand, from the wordmark to the online shop, and I look after our technology.</p>
+
+  <dl>
+    <dt>Role</dt><dd>Co-founder; brand and technology</dd>
+    <dt>Scope</dt><dd>Wordmark, visual system, product pages, online shop</dd>
+    <dt>Built with</dt><dd>Shopify, custom theme</dd>
+    <dt>Status</dt><dd>Live</dd>
+  </dl>
+
+  <a class="bar" href="https://thememen.com" target="_blank" rel="noopener">
+    <svg class="arrow" width="29" height="20" viewBox="0 0 29 20" aria-hidden="true"><path d="M7 8.75H18" stroke="#000" stroke-width="1.1"/><path d="M17.5 6.6L22 8.75L17.5 10.9Z" fill="#000"/></svg><span class="label">Visit thememen.com</span>
+  </a>
+
+  <figure>
+    <img src="projects/memen/hero.jpg" width="1800" height="1299" alt="The Memen homepage: the wordmark and '01 debut collection' over two photos of a model in black holding a grey leather bag against concrete walls.">
+    <figcaption>The homepage, opening on the debut collection.</figcaption>
+  </figure>
+
+  <h2>Two things at once</h2>
+  <p>Memen had to say two things at the same time. The bags come out of a long tradition of Ethiopian leatherwork, and the site's own words call it a craft that has too often been treated as a lost art. But the bag also has to hold its own next to anything else in a modern wardrobe.</p>
+  <p>A lot of brands with a story like ours lead with warm colours, patterns and portraits. I went the other way. The site looks like a contemporary design label first, and the story of the craft and the cause is one click down, on the Impact page. I wanted people to judge the bag as a bag, and then find out where it came from.</p>
+
+  <h2>A wordmark like a stamp</h2>
+  <p>The name is set in heavy capitals, spaced so tightly that the letters almost touch. It reads as one solid block, more like a stamp on a hide or a label sewn into a lining than a logo. It sits in white over the photos on the homepage and in black in the footer, and that's the whole logo. There's no separate symbol.</p>
+
+  <h2>Typewriter text</h2>
+  <p>Everything else is set small in a typewriter-style monospace with soft, rounded ends, with plenty of space between the letters and the lines. Product names are bold and lowercase: “mila bag”, “olive green”. Next to the heavy wordmark it feels like a hand-typed tag, which suits something made by hand.</p>
+  <figure>
+    <img src="projects/memen/footer.jpg" width="1800" height="227" loading="lazy" alt="The Memen footer: the wordmark, the mission in italic monospace, three line icons for Made in Africa, Eco-friendly and Handcrafted in Ethiopia, and underlined links.">
+    <figcaption>The footer, with the mission and three line icons: made in Africa, eco-friendly, handcrafted in Ethiopia.</figcaption>
+  </figure>
+
+  <h2>The colour comes from the leather</h2>
+  <p>The interface is black and white with nothing else. The only colour on the site is in the photos and the bags themselves, so the leather always looks its best. The debut collection is one bag in five leathers.</p>
+  <div class="swatches" role="list" aria-label="The five leathers">
+      <div class="swatch"><span class="chip" style="background:#5E5838"></span><span class="name">olive green</span><span class="hex">~#5E5838</span></div>
+      <div class="swatch"><span class="chip" style="background:#664938"></span><span class="name">vintage brown</span><span class="hex">~#664938</span></div>
+      <div class="swatch"><span class="chip" style="background:#696862"></span><span class="name">steel gray</span><span class="hex">~#696862</span></div>
+      <div class="swatch"><span class="chip" style="background:#272729"></span><span class="name">antique black</span><span class="hex">~#272729</span></div>
+      <div class="swatch"><span class="chip" style="background:#43496E"></span><span class="name">denim blue</span><span class="hex">~#43496E</span></div>
+  </div>
+  <p class="note">Colours are approximate, taken from the product photos.</p>
+
+  <h2>Two kinds of photos</h2>
+  <p>There are two kinds of photos, and I never mix them. The campaign photos show one model in black against bare concrete, in natural light, with one shot deliberately blurred so it feels like fashion rather than a catalogue. The product photos show each bag cut out on pure white, with no props and no shadow.</p>
+  <figure>
+    <div class="split">
+      <img src="projects/memen/shop.jpg" width="1800" height="1791" loading="lazy" alt="The shop page: four Mila bags in olive green, antique black, vintage brown and steel gray, each framed by four thin corner marks.">
+      <img src="projects/memen/motion.jpg" width="900" height="1809" loading="lazy" alt="A motion-blurred campaign photo of the model swinging a grey Mila bag.">
+    </div>
+    <figcaption>Product photos in the shop, and the blurred campaign shot.</figcaption>
+  </figure>
+
+  <h2>Corner marks</h2>
+  <p>The one graphic device is a set of four thin corner marks. They frame every product photo and every button, such as subscribe and checkout, like the corners of a viewfinder or the marks used for cutting leather. Everything else is square: no rounded corners, thin black rules between sections, and underlined capitals for links.</p>
+
+  <h2>The shop</h2>
+  <p>The shop runs on Shopify with a custom theme built on Shopify's bare-bones Skeleton starter, so there's nothing on the page we didn't put there. For now there's one product, the Mila bag. It's a soft, unstructured hobo bag in 100% calfskin, 19″ × 10″ × 6″, and costs $550.</p>
+  <p>I tried to keep the product copy as plain as the design. Instead of apologising for marks on the leather, it says that “marks or scratches are a deliberate feature, adding character over time.” That line is probably the brand in one sentence: something old that keeps changing as you use it.</p>
+
+  <h2>What's next</h2>
+  <p>The look is where I want it. The story isn't told enough yet. Next, I want to photograph the workshop and the people who make the bags, give the Impact page the same care as the rest of the site, and explain what “eco-friendly” means for us rather than just showing the icon.</p>
+
+  <a class="bar" href="index.html#projects">
+    <svg class="arrow" width="29" height="20" viewBox="0 0 29 20" aria-hidden="true" style="transform: scaleX(-1)"><path d="M7 8.75H18" stroke="#000" stroke-width="1.1"/><path d="M17.5 6.6L22 8.75L17.5 10.9Z" fill="#000"/></svg><span class="label">Back to projects</span>
+  </a>
+
+  <p id="contact">Find me on <a href="https://x.com/bezaamsaluu" target="_blank" rel="noopener">Twitter</a>, <a href="https://github.com/Beza4598" target="_blank" rel="noopener">GitHub</a> and <a href="https://www.linkedin.com/in/bezaamsalu" target="_blank" rel="noopener">LinkedIn</a>, or email me at bezaaa5 at gmail dot com.</p>
+</main>
+<script>
+  // a new random pastel hover color every time you hover a link
+  document.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('mouseenter', function () {
+      var h = Math.floor(Math.random() * 360);
+      a.style.setProperty('--hover', 'hsl(' + h + ', 85%, 87%)');
+      a.style.setProperty('--hover-dark', 'hsl(' + h + ', 60%, 72%)');
+    });
+  });
+</script>
+</body>
+</html>
