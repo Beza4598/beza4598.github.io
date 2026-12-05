@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Semai Ventures: website and brand identity · Beza Amsalu</title>
-<meta name="description" content="How I designed and built the website and brand identity for Semai Ventures, an advisory firm bridging global capital and local changemakers across emerging markets.">
+<meta name="description" content="How I redesigned the website and brand for Semai Ventures, a small advisory firm investing across Africa and other emerging markets.">
 <meta property="og:title" content="Semai Ventures: website and brand identity">
 <meta property="og:description" content="A case study by Beza Amsalu: logo, brand system and a React website for an emerging-markets advisory firm.">
 <meta property="og:image" content="https://beza4598.github.io/projects/semai/hero.jpg">
@@ -132,7 +132,7 @@
   </header>
 
   <h1>Semai Ventures: website and brand identity</h1>
-  <p>A new website and brand identity for Semai Ventures, an advisory firm in Washington, DC that brings global capital and local changemakers together across Africa and other emerging markets.</p>
+  <p>Semai Ventures is a small advisory firm in Washington, DC that helps investors put money into businesses across Africa and other emerging markets. I redesigned their website and brand as a pilot for work I'd like to do more of: sites for development finance institutions and smaller investment managers.</p>
 
   <dl>
     <dt>Role</dt><dd>Design and front-end engineering</dd>
@@ -151,79 +151,80 @@
 
   <figure>
     <img src="projects/semai/hero.jpg" width="1800" height="1125" alt="The Semai Ventures homepage: the headline 'Bridging global capital and local changemakers' above a farmer in a wheat field, printed in sky-blue halftone.">
-    <figcaption>The homepage. The photograph is printed as a sky-blue halftone, the treatment every photo on the site shares.</figcaption>
+    <figcaption>The homepage as it stands now.</figcaption>
   </figure>
 
-  <h2>The brief</h2>
-  <p>Semai Ventures is led by Mimi Alemayehou, who spent nearly 30 years in international finance and development, including senior roles at OPIC, the African Development Bank and Mastercard. Her clients are investors, development banks, foundations and companies, people who decide in seconds whether a firm is credible.</p>
-  <p>I set out to make a small firm read like an institution these clients would trust, without losing the warmth of a founder-led practice. Restraint did most of the work: one typeface for text, one accent colour, real photography from the markets the firm serves, and no dead ends.</p>
+  <h2>Why Semai</h2>
+  <p>The firm was founded by Mimi Alemayehou, who has spent close to 30 years in development finance. She was an executive vice president at OPIC, sat on the board of the African Development Bank for the US, and later ran public-private partnerships at Mastercard. That's the world I want to work in, and I figured the best way to learn what firms like hers need was to build something for one.</p>
+  <p>The people who visit a site like this are investors and development banks. They're deciding pretty quickly whether a firm is serious. So the question I kept coming back to was simple: how do you make a small firm look as established as its founder's résumé, without making it feel cold?</p>
 
-  <h2>The idea: sky</h2>
-  <p>Semai is Amharic for sky. That gave the identity one colour, a clear sky blue, which carries everything from the period at the end of the wordmark to the glow lines between sections and the print on every photograph. The rest of the palette stays out of its way: ink, white, a pale mist and graphite.</p>
+  <h2>Starting from the name</h2>
+  <p>Semai means sky in Amharic, and once I knew that, the colour was easy. Everything runs on one sky blue: the dot at the end of the logo, the thin glowing lines between sections, the tint on the photos. Everything else is black, white, a very pale grey-blue and a dark graphite, so the blue always stands out.</p>
   <figure>
     <img src="projects/semai/type-and-colour.jpg" width="1800" height="1400" loading="lazy" alt="Type and colour board: Archivo specimens at each size and six colour swatches from ink to graphite.">
-    <figcaption>Type and colour. Archivo for all text, set wide for headlines; sky in two strengths, one for marks and one for text that passes contrast on white.</figcaption>
+    <figcaption>The type and colours. There's one typeface for all the text, Archivo, set a little wider for headlines.</figcaption>
   </figure>
 
-  <h2>One print for every photograph</h2>
-  <p>The firm's photos came from different sources, cameras and light. Printing them all as a halftone in the accent colour turns them into one family and keeps the pages light. It's done in CSS: a grayscale image under a dot screen, then blend modes for the colour. The climate section flips the same print onto a dark ground.</p>
+  <h2>Making the photos belong together</h2>
+  <p>The photos I had came from different places and looked it. Instead of hunting for a matching set, I printed every one of them as a blue halftone, the way an old newspaper prints a picture in dots. Suddenly a wheat field, a telecom tower and a wind farm all looked like they belonged on the same page. It's all done in CSS with blend modes, so swapping in a new photo takes seconds.</p>
+  <p>At one point I tried a dark version of the hero. It looked dramatic, but it lost the calm the rest of the site had, so I went back to light.</p>
   <figure>
     <div class="pair">
       <img src="projects/semai/hero-tower.jpg" width="1800" height="1125" loading="lazy" alt="Second hero backdrop: a telecom tower printed in sky blue.">
       <img src="projects/semai/climate.jpg" width="1800" height="830" loading="lazy" alt="Climate and energy section: wind turbines printed in reverse on graphite.">
     </div>
-    <figcaption>The hero's second backdrop, switched with small dashes, and the climate feature in reverse.</figcaption>
+    <figcaption>The second hero image, which you switch to with the small dashes, and the climate section, where the same print is flipped onto a dark background.</figcaption>
   </figure>
 
-  <h2>The logo</h2>
-  <p>The mark is a radiant shield: a disc with a cut-out centre, ringed by rays. It always appears in one colour, so it works in print, embroidery or engraving as well as on screen.</p>
-  <p>The wordmark took the longest. It started as a one-line wordmark in the site's sans serif, which was clean but felt generic. A classical serif fixed the tone, but the first one still looked machine-made. So I put seven serifs side by side, each set three ways, and chose Marcellus in two lines. Its lettering comes from Roman inscriptions, which gives the name some age and weight.</p>
+  <h2>The logo took the longest</h2>
+  <p>The mark is a shield, a disc with a hollow centre and rays around it, and it only ever appears in one colour so it works anywhere from a business card to an embroidered polo.</p>
+  <p>The wordmark is where I went back and forth the most. I started with the name in the same sans serif as the rest of the site. It was clean but forgettable. I tried lowercase, then capitals, then a classic serif, which got the tone right but still felt a bit machine-made. Eventually I stopped tweaking one option and laid seven typefaces out side by side, three ways each. Seeing them together made the choice obvious: Marcellus, on two lines. It's based on old Roman carved lettering, and it gives the name some weight without feeling stuffy.</p>
   <figure class="bare">
     <img src="projects/semai/wordmark-evolution.png" width="1600" height="354" loading="lazy" alt="Three versions of the wordmark: Archivo on one line, Source Serif 4 on one line, and the final Marcellus on two lines.">
-    <figcaption>How the wordmark changed.</figcaption>
+    <figcaption>Three of the stops along the way.</figcaption>
   </figure>
   <figure>
     <img src="projects/semai/logo-type-explorations.jpg" width="1800" height="1852" loading="lazy" alt="Board of seven serif typefaces, each shown on one line, on two lines and stacked.">
-    <figcaption>The exploration board: seven serifs, each on one line, on two lines and stacked.</figcaption>
+    <figcaption>The board that settled it.</figcaption>
   </figure>
-  <p>The rays started as straight lines. Turning them into droplets ties the mark back to the name, rain from the sky, and softens it. In the footer, a light runs clockwise around the droplets, the only place the logo moves.</p>
+  <p>The last change was the rays. They started as straight lines, and turning them into droplets tied the mark back to the name: rain coming from the sky. In the footer, a light moves slowly around the droplets. That's the only place the logo ever moves.</p>
   <figure class="narrow bare">
     <img src="projects/semai/rays-to-droplets.png" width="1280" height="694" loading="lazy" alt="The shield with straight rays beside the final version with droplets.">
   </figure>
   <figure>
     <img src="projects/semai/shield-system.jpg" width="1800" height="1350" loading="lazy" alt="The shield in sky, ink, reversed and white on sky, at small sizes and in lockups with the wordmark.">
-    <figcaption>The shield system: four one-colour treatments, a fuller version for small sizes, and the lockups.</figcaption>
+    <figcaption>The shield in its different colours, plus a chunkier version for small sizes like a browser tab.</figcaption>
   </figure>
 
-  <h2>The website</h2>
-  <p>The homepage answers three questions in order: who the firm is, what it does, and whether serious people work with it. A short introduction sits over a line drawing of African skylines, followed by the three practice areas, the climate example, the clients, and a link to meet the founder.</p>
+  <h2>The site itself</h2>
+  <p>I wanted the homepage to answer three things in order: who the firm is, what it does, and who trusts it. You scroll from a short introduction over a line drawing of African city skylines, into the services, a feature on their climate work, a band of client logos, and finally a link to meet Mimi.</p>
   <figure>
     <img src="projects/semai/about-teaser.jpg" width="1800" height="1190" loading="lazy" alt="The introduction section with a fine line drawing of African landmarks and skylines.">
-    <figcaption>The introduction. The skyline draws itself in, then a light runs along the roofline.</figcaption>
+    <figcaption>The skyline draws itself in as you arrive, then a little light runs along the rooftops.</figcaption>
   </figure>
   <figure>
     <img src="projects/semai/services.jpg" width="1800" height="1209" loading="lazy" alt="Services section: a statement about the firm's approach and three practice areas set as quiet rows.">
-    <figcaption>What the firm does: three practice areas set as rows rather than cards.</figcaption>
+    <figcaption>The three things the firm does, kept to simple rows.</figcaption>
   </figure>
   <figure>
     <img src="projects/semai/founder-band.jpg" width="1800" height="390" loading="lazy" alt="'Meet our founder' band with the shield printed into a dotted ground.">
     <img src="projects/semai/footer.jpg" width="1800" height="675" loading="lazy" alt="The two-tone graphite footer with contacts, newsletter and the logo." style="border-top: 0">
-    <figcaption>The founder band and the footer, where the shield's light chase runs.</figcaption>
+    <figcaption>The bottom of the homepage.</figcaption>
   </figure>
 
-  <h2>Built for trust</h2>
-  <p>Once the design felt finished, I reviewed it as an investor weighing an advisory mandate would. That review found things that cost trust: privacy and terms links that went nowhere, a newsletter that didn't send, and a generic inbox as the only contact.</p>
-  <p>So I added a contact page whose form routes each enquiry by topic, careers to the recruiting inbox and everything else to the main one, plus a privacy policy and terms that make clear the site is information, not investment advice. Later I simplified the menu to About, Services, Clients and Contact, and moved the firm's story, the founder and the values onto one About page.</p>
+  <h2>Reading it like an investor</h2>
+  <p>When I thought I was done, I went through the site pretending to be an investor deciding whether to hire the firm. That turned up things I'd stopped noticing. The privacy and terms links went nowhere, the newsletter sign-up didn't actually do anything, and the only way to get in touch was a generic email address.</p>
+  <p>So I built a real contact page that sends each enquiry to the right inbox based on what it's about, and wrote draft privacy and terms pages that make clear the site isn't investment advice. Later I cut the menu down to four items and moved the firm's story, Mimi's bio and the values onto a single About page, so the homepage could stay short.</p>
   <figure>
     <div class="pair">
       <img src="projects/semai/contact.jpg" width="1800" height="1125" loading="lazy" alt="Contact page with an enquiry form and direct contacts.">
       <img src="projects/semai/about-page.jpg" width="1800" height="875" loading="lazy" alt="The top of the About page.">
     </div>
-    <figcaption>The contact page and the About page.</figcaption>
+    <figcaption>The contact page and the new About page.</figcaption>
   </figure>
 
-  <h2>Phones and four languages</h2>
-  <p>On a phone the menu folds into a full-screen panel, and the hero photo drops below the headline so the message lands first. The homepage also reads in English, Arabic, Chinese and Japanese. Arabic flips the whole layout to right to left; the arrows flip with it, but the logo never does.</p>
+  <h2>On a phone, and in Arabic</h2>
+  <p>On a phone, the menu opens as a full screen and the hero photo moves below the headline, so you read the message before you see the picture. The homepage also works in English, Arabic, Chinese and Japanese. Switching to Arabic flips the whole layout right to left. The arrows flip with it, but the logo stays exactly as it is.</p>
   <figure>
     <div class="phones">
       <img src="projects/semai/phone-home.jpg" width="780" height="1688" loading="lazy" alt="The homepage on a phone.">
@@ -236,20 +237,20 @@
     <figcaption>The homepage in Arabic.</figcaption>
   </figure>
 
-  <h2>Beyond the website</h2>
-  <p>An identity has to survive everyday tools. I made an email signature for every employee, built from tables and inline styles so it holds up in Gmail, Outlook and Apple Mail, with full, reply and dark-mode versions. There's also a PowerPoint template with layouts for sections, practice areas, charts and tables.</p>
+  <h2>The small stuff</h2>
+  <p>A brand lives in a lot of places that aren't the website, so I made an email signature for the team. Email apps are notoriously picky, so it's built from old-school tables and holds up in Gmail, Outlook and Apple Mail, including dark mode. I also made a PowerPoint template so their decks match everything else.</p>
   <figure>
     <img src="projects/semai/email-signature.jpg" width="1800" height="1275" loading="lazy" alt="Email signature board in full, reply and dark-mode versions.">
-    <figcaption>The email signature.</figcaption>
+    <figcaption>The email signature, including how it looks in dark mode.</figcaption>
   </figure>
 
   <h2>Building it</h2>
-  <p>The site is a React app built with Vite and React Router: five pages, one component per homepage section, and the copy for all four languages in one file. The shield and skyline are inline SVG taken straight from the design files, and the halftone print is pure CSS. Before calling it done, I compared every page against the design at desktop and phone widths and wrote 30 browser tests covering the menu, the languages, the forms and the links. It deploys as a static site.</p>
+  <p>The finished site is a React app built with Vite. Each section of the homepage is its own component, and all the text for the four languages lives in one file, so editing copy never means digging through code. The shield and the skyline drawing are taken straight from the design files rather than redrawn. Before calling it done, I compared every page against the design on desktop and on a phone, and wrote a few dozen browser tests for things like the menu, the language switcher and the contact form. It runs as a plain static site, so hosting costs next to nothing.</p>
 
-  <h2>What I took from it</h2>
-  <p>Restraint reads as confidence: most of what made the site feel premium was taking things away. Reviewing the work as the client's own audience would, rather than as its designer, found the problems that mattered most. And for something as personal as a logo, putting the options side by side beat describing them.</p>
+  <h2>What I'd tell myself next time</h2>
+  <p>Most of what made this feel polished came from taking things out. Every time I removed a label or a colour or a section, the site got better. The other lesson was to look at the work as the client's audience would. I only found the dead links and the empty newsletter once I stopped looking at the site as its designer. And when you're stuck on a logo, put every option on one page and look at them together. I wasted a while tweaking one version at a time before I did that.</p>
 
-  <p class="note">A concept made for Semai Ventures; it is not the firm's live website. Photography: African Development Bank (wheat field) and MIGA (wind farm). Client logos are left out of these images.</p>
+  <p class="note">A concept made for Semai Ventures; it isn't the firm's live website. Photos: African Development Bank (wheat field) and MIGA (wind farm). Client logos are left out of the screenshots here.</p>
 
   <a class="bar" href="index.html#projects">
     <svg class="arrow" width="29" height="20" viewBox="0 0 29 20" aria-hidden="true" style="transform: scaleX(-1)"><path d="M7 8.75H18" stroke="#000" stroke-width="1.1"/><path d="M17.5 6.6L22 8.75L17.5 10.9Z" fill="#000"/></svg><span class="label">Back to projects</span>
