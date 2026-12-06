@@ -1,0 +1,91 @@
+/* Shared by every page: colours for light and dark mode, the header,
+   the dark mode button and the "email copied" note. */
+
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --fg: #000;
+  --link: #ebebeb;
+  --bar: #dddddd;
+  --arrow: #bababa;
+  --muted: #6b6b6b;
+  --faint: #9a9a9a;
+  --border: #e2e2e2;
+  --hover: #d6e4ff;       /* light blue: the only hover colour */
+  --hover-dark: #a9c4f2;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121212;
+  --fg: #e8e8e8;
+  --link: #262626;
+  --bar: #2e2e2e;
+  --arrow: #454545;
+  --muted: #9a9a9a;
+  --faint: #6f6f6f;
+  --border: #333;
+}
+
+/* light blue highlight, with black text so it reads in both modes */
+html a:hover, html a.bar:hover, html .theme-toggle:hover { background: var(--hover); color: #000; }
+html a.bar:hover .arrow { background: var(--hover-dark); }
+a.bar { color: var(--fg); }
+.arrow path[stroke] { stroke: currentColor; }
+.arrow path[fill] { fill: currentColor; }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 2ch;
+  margin-bottom: 16px;
+}
+header nav { display: flex; gap: 1ch; margin-left: auto; }
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: var(--link);
+  color: var(--fg);
+  cursor: pointer;
+}
+.theme-toggle svg { display: block; }
+.theme-toggle .sun { display: none; }
+html[data-theme="dark"] .theme-toggle .sun { display: block; }
+html[data-theme="dark"] .theme-toggle .moon { display: none; }
+
+/* phones: name and dark mode button on top, the menu spread across below */
+@media (max-width: 600px) {
+  header { row-gap: 12px; }
+  header > a:first-child { order: 1; }
+  .theme-toggle { order: 2; margin-left: auto; width: 32px; height: 28px; }
+  header nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+  header nav a { padding: 4px 2px; }
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 8px);
+  max-width: calc(100vw - 32px);
+  padding: 8px 12px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 14px;
+  line-height: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
