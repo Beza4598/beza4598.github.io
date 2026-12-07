@@ -14,19 +14,25 @@
   --hover: #d6e4ff;       /* light blue: the only hover colour */
   --hover-dark: #a9c4f2;
 }
+/* dark mode borrows from the Bloomberg Terminal: black screen, amber highlights */
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #121212;
+  --bg: #000;
   --fg: #e8e8e8;
-  --link: #262626;
-  --bar: #2e2e2e;
-  --arrow: #454545;
+  --link: #1c1c1c;
+  --bar: #222;
+  --arrow: #3a3a3a;
   --muted: #9a9a9a;
   --faint: #6f6f6f;
-  --border: #333;
+  --border: #2a2a2a;
+  --hover: #fb8b1e;       /* terminal amber */
+  --hover-dark: #c2650a;
+  --accent: #fb8b1e;
 }
+html[data-theme="dark"] a.current { color: var(--accent); }
+html[data-theme="dark"] h2::before { color: var(--accent); }
 
-/* light blue highlight, with black text so it reads in both modes */
+/* hover highlight (light blue, or amber in dark mode), with black text so it reads in both modes */
 html a:hover, html a.bar:hover, html .theme-toggle:hover { background: var(--hover); color: #000; }
 html a.bar:hover .arrow { background: var(--hover-dark); }
 a.bar { color: var(--fg); }
