@@ -1,6 +1,26 @@
-// Shared by every page: the dark mode button and the email links.
+// Shared by every page: the dark mode button, the email links and the
+// status line with the New York clock (shown in dark mode only).
 (function () {
   var root = document.documentElement;
+
+  var status = document.createElement('div');
+  status.className = 'status';
+  status.setAttribute('aria-hidden', 'true');
+  status.innerHTML = '<div class="status-inner"><span>Beza Amsalu</span><span>New York <time></time></span></div>';
+  document.body.insertBefore(status, document.body.firstChild);
+  var clock = status.querySelector('time');
+  var fmt = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit',
+    hourCycle: 'h23', timeZoneName: 'short'
+  });
+  function tick() {
+    var now = new Date();
+    var parts = {};
+    fmt.formatToParts(now).forEach(function (p) { parts[p.type] = p.value; });
+    clock.textContent = parts.hour + ':' + parts.minute + ' ' + parts.timeZoneName;
+    setTimeout(tick, 60000 - (now.getTime() % 60000) + 50); // next minute
+  }
+  tick();
 
   function save(theme) {
     try { localStorage.setItem('theme', theme); } catch (e) {}

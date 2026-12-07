@@ -95,3 +95,42 @@ html[data-theme="dark"] .theme-toggle .moon { display: none; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+/* Terminal touches, dark mode only: a status line across the top
+   with a New York clock, and a blinking block cursor after the name. */
+.status { display: none; }
+html[data-theme="dark"] .status {
+  display: block;
+  background: #111;
+  border-bottom: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.status-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 2ch;
+  max-width: 672px;
+  margin: 0 auto;
+  padding: 2px 16px;
+}
+.status time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+html[data-theme="dark"] header > a:first-child::after {
+  content: "";
+  display: inline-block;
+  width: .6em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: var(--accent);
+  animation: blink 1.06s steps(1) infinite;
+}
+html[data-theme="dark"] header > a:first-child:hover::after { background: #000; }
+@keyframes blink { 50% { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] header > a:first-child::after { animation: none; }
+}
