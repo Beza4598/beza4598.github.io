@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume · Beza Amsalu</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+<script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<meta name="description" content="A short version of Beza Amsalu's resume: software engineering at Bloomberg, Computer Science at Columbia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Roboto Mono", monospace;
+    font-size: 16px;
+    line-height: 20px;
+  }
+  main {
+    max-width: 672px;
+    margin: 0 auto;
+    padding: 12px 16px 48px;
+  }
+  p { margin: 0 0 16px; }
+  a {
+    color: var(--fg);
+    text-decoration: none;
+    background: var(--link);
+  }
+  a:hover { background: var(--hover); }
+  a.current { background: var(--bar); }
+
+  /* full-width bar, like "→ Here's a summary of my resume" */
+  a.bar {
+    display: flex;
+    background: var(--bar);
+    margin: 0 0 16px;
+  }
+  a.bar + a.bar { margin-top: -8px; }
+  a.bar .arrow {
+    display: block;
+    width: 29px;
+    height: 20px;
+    background: var(--arrow);
+    flex: none;
+  }
+  a.bar .label { padding-left: 1ch; }
+  a.bar:hover { background: var(--hover); }
+  a.bar:hover .arrow { background: var(--hover-dark); }
+
+  h1, h2 { font-size: 16px; line-height: 20px; margin: 0 0 16px; }
+  h1 { font-weight: 500; }
+  h2 { font-weight: 500; margin-top: 40px; }
+  h2::before { content: "## "; color: var(--faint); }
+
+  /* dates on the left, roles on the right */
+  dl {
+    display: grid;
+    grid-template-columns: 9ch 1fr;
+    gap: 0 2ch;
+    margin: 0 0 16px;
+  }
+  dt { color: var(--muted); }
+  dd { margin: 0 0 16px; }
+  dd:last-child { margin-bottom: 0; }
+  .what { color: var(--muted); }
+  @media (max-width: 600px) {
+    dl { grid-template-columns: 1fr; }
+    dd { margin-bottom: 20px; }
+  }
+  .note { color: var(--muted); font-size: 14px; line-height: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="index.html#top" id="top">bezaamsalu</a>
+    <nav>
+      <a href="index.html#about" class="current">About</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#interests">Interests</a>
+      <a href="mailto:bezaaa5@gmail.com">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="moon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" fill="currentColor"/></svg><svg class="sun" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </header>
+
+  <h1>Resume</h1>
+  <p>I'm a Software Engineer at Bloomberg in New York, where I build data infrastructure for the Data License platform. I studied Computer Science at Columbia.</p>
+
+  <h2>Experience</h2>
+  <dl>
+    <dt>2024–now</dt>
+    <dd>Software Engineer, Bloomberg<br>
+    <span class="what">Data infrastructure for Data License: request orchestration across live and reference data, high-volume data processing in Rust, and usage metering for Bloomberg's financial data MCP.</span></dd>
+
+    <dt>2023</dt>
+    <dd>Software Engineering Intern, Bloomberg<br>
+    <span class="what">A Bloomberg Terminal app that helps institutional clients find securities through what other investors hold.</span></dd>
+
+    <dt>2022</dt>
+    <dd>Software Engineering Intern, Bloomberg<br>
+    <span class="what">An observability platform for Bloomberg's trading systems.</span></dd>
+
+    <dt>2021</dt>
+    <dd>New Technologist Intern, Microsoft<br>
+    <span class="what">A community-driven crowdfunding app, taken from idea to tested prototype.</span></dd>
+  </dl>
+
+  <h2>Leadership</h2>
+  <dl>
+    <dt>2021–2022</dt>
+    <dd>Co-founder, Diaspora Capital Partners<br>
+    <span class="what">A non-profit growth capital fund for small businesses.</span></dd>
+  </dl>
+
+  <h2>Education</h2>
+  <dl>
+    <dt>2020–2024</dt>
+    <dd>B.S. in Computer Science, Columbia University</dd>
+  </dl>
+
+  <h2>Skills</h2>
+  <dl>
+    <dt>Languages</dt><dd>Python, Java, Rust, TypeScript</dd>
+    <dt>Tools</dt><dd>React, Kafka, Celery, PostgreSQL, Redis, Iceberg, Docker, AWS</dd>
+  </dl>
+
+  <p class="note">This is the short version. Email me if you'd like the full one.</p>
+
+  <a class="bar" href="mailto:bezaaa5@gmail.com">
+    <svg class="arrow" width="29" height="20" viewBox="0 0 29 20" aria-hidden="true"><path d="M7 8.75H18" stroke="#000" stroke-width="1.1"/><path d="M17.5 6.6L22 8.75L17.5 10.9Z" fill="#000"/></svg><span class="label">Ask for the full resume</span>
+  </a>
+  <a class="bar" href="index.html#about">
+    <svg class="arrow" width="29" height="20" viewBox="0 0 29 20" aria-hidden="true" style="transform: scaleX(-1)"><path d="M7 8.75H18" stroke="#000" stroke-width="1.1"/><path d="M17.5 6.6L22 8.75L17.5 10.9Z" fill="#000"/></svg><span class="label">Back to about</span>
+  </a>
+
+  <p id="contact">Find me on <a href="https://x.com/bezaamsaluu" target="_blank" rel="noopener">Twitter</a>, <a href="https://github.com/Beza4598" target="_blank" rel="noopener">GitHub</a> and <a href="https://www.linkedin.com/in/bezaamsalu" target="_blank" rel="noopener">LinkedIn</a>, or email me at <a href="mailto:bezaaa5@gmail.com">bezaaa5@gmail.com</a>.</p>
+</main>
+<script src="site.js"></script>
+</body>
+</html>
