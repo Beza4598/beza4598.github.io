@@ -205,7 +205,7 @@
   </header>
 
   <h1>Spotify to Apple Music: a Python library</h1>
-  <p>A Python library and command-line tool that copies your Spotify playlists into your Apple Music library. I first released it in 2023 and rebuilt it in 2026 with a command-line tool, batched API calls and a full test suite.</p>
+  <p>A Python library and command-line tool that copies your Spotify playlists into your Apple Music library.</p>
 
   <dl>
     <dt>Role</dt><dd>Author and maintainer</dd>
@@ -248,8 +248,6 @@ Add by hand: Another Song - Another Artist
   <h2>Key details</h2>
   <p><b>Matching.</b> Searching by title and artist often finds the wrong version: a live take, a remaster, a cover. Instead, every song is matched by its ISRC, the code that identifies one specific recording, so the Apple Music copy is the same recording.</p>
   <p><b>Reliability.</b> It looks up 25 songs per request and adds them in batches, in the original order. If Apple rejects a batch, those songs are retried one by one. It waits out rate limits and refreshes tokens before they expire.</p>
-  <p><b>Clear results.</b> Each transfer lists what was added, what couldn't be matched and what was skipped. A dry run shows the matches without changing anything.</p>
-  <p><b>Built to last.</b> Tests, CI, coverage tracking, type hints and documentation. Version 0.3 also moved to the new endpoints Spotify introduced in February 2026.</p>
 
   <a class="bar" href="index.html#projects">
     <svg class="arrow" width="29" height="20" viewBox="0 0 29 20" aria-hidden="true" style="transform: scaleX(-1)"><path d="M7 8.75H18" stroke="#000" stroke-width="1.1"/><path d="M17.5 6.6L22 8.75L17.5 10.9Z" fill="#000"/></svg><span class="label">Back to projects</span>
