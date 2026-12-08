@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotify to Apple Music: a Python library · Beza Amsalu</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
+<script>try{var t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<meta name="description" content="A Python library and command-line tool by Beza Amsalu that copies Spotify playlists into Apple Music, matching every song by its ISRC.">
+<meta property="og:title" content="Spotify to Apple Music: a Python library">
+<meta property="og:description" content="A Python library and command-line tool that copies Spotify playlists into Apple Music, matching every song by its ISRC.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.bezaamsalu.com/spotify-to-apple.html">
+<meta property="og:image" content="https://www.bezaamsalu.com/og-image.png">
+<meta property="og:site_name" content="Beza Amsalu">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.bezaamsalu.com/spotify-to-apple.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Roboto Mono", monospace;
+    font-size: 16px;
+    line-height: 20px;
+  }
+  main {
+    max-width: 672px;
+    margin: 0 auto;
+    padding: 12px 16px 48px;
+  }
+  p { margin: 0 0 16px; }
+  a {
+    color: var(--fg);
+    text-decoration: none;
+    background: var(--link);
+  }
+  a:hover { background: var(--hover); }
+  a.current { background: var(--bar); }
+
+  /* full-width bar, like "→ My experience" */
+  a.bar {
+    display: flex;
+    background: var(--bar);
+    margin: 0 0 16px;
+  }
+  a.bar + a.bar { margin-top: -8px; }
+  a.bar .arrow {
+    display: block;
+    width: 29px;
+    height: 20px;
+    background: var(--arrow);
+    flex: none;
+  }
+  a.bar .label { padding-left: 1ch; }
+  a.bar:hover { background: var(--hover); }
+  a.bar:hover .arrow { background: var(--hover-dark); }
+
+  h1, h2 { font-size: 16px; line-height: 20px; margin: 0 0 16px; }
+  h1 { font-weight: 500; }
+  h2 { font-weight: 500; margin-top: 40px; }
+  h2::before { content: "## "; color: var(--faint); }
+
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0 2ch;
+    margin: 0 0 16px;
+  }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+
+  /* Pictures may run wider than the text column on large screens. */
+  figure {
+    margin: 24px 0 24px 50%;
+    width: min(1000px, calc(100vw - 32px));
+    transform: translateX(-50%);
+  }
+  figure.narrow { width: 100%; margin-left: 0; transform: none; }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+  }
+  figure.bare img { border: 0; }
+  figcaption {
+    max-width: 672px;
+    margin: 8px auto 0;
+    padding: 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 18px;
+  }
+  figure.narrow figcaption { margin-left: 0; }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .phones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .phones img { border-radius: 18px; border: 1px solid var(--border); }
+  @media (max-width: 600px) {
+    .pair { grid-template-columns: 1fr; }
+    .phones { gap: 8px; }
+    .phones img { border-radius: 10px; }
+  }
+  .note { color: var(--muted); font-size: 14px; line-height: 18px; }
+  p > b:first-child { font-weight: 500; }
+
+  /* IDE mockup, drawn in the site's own type and colours */
+  .ide {
+    --str: #2456a6;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 14px;
+    line-height: 20px;
+    overflow: hidden;
+  }
+  html[data-theme="dark"] .ide { --str: var(--accent); }
+  .ide-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: var(--bar);
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .ide-title i { width: 9px; height: 9px; background: var(--arrow); flex: none; }
+  .ide-title span { flex: 1; text-align: center; margin-right: 33px; }
+  .ide-tabs { display: flex; background: var(--link); font-size: 12px; line-height: 16px; }
+  .ide-tabs span { padding: 6px 14px; color: var(--muted); }
+  .ide-tabs span.on { background: var(--bg); color: var(--fg); }
+  .ide pre {
+    margin: 0;
+    padding: 12px 0;
+    overflow-x: auto;
+    font: inherit;
+    tab-size: 4;
+  }
+  .ide .code { counter-reset: line; }
+  .ide .code > span { display: block; padding-right: 16px; }
+  .ide .code > span::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 4ch;
+    margin-right: 2ch;
+    text-align: right;
+    color: var(--faint);
+  }
+  .ide .k { font-weight: 500; }
+  .ide .s { color: var(--str); }
+  .ide .c, .ide .p { color: var(--faint); }
+  .ide .m { color: var(--muted); }
+  .ide-panel { border-top: 1px solid var(--border); }
+  .ide-panel .ide-tabs { background: var(--bg); text-transform: uppercase; letter-spacing: .04em; font-size: 11px; }
+  .ide-panel .ide-tabs span.on { box-shadow: inset 0 -1px var(--fg); }
+  .ide-panel pre { padding: 8px 16px 14px; }
+  .ide-status {
+    display: flex;
+    gap: 2ch;
+    padding: 2px 10px;
+    background: var(--bar);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 16px;
+  }
+  .ide-status span:first-child { margin-right: auto; }
+  .ide .cursor { display: inline-block; width: 1ch; height: 1em; vertical-align: -2px; background: var(--fg); }
+  @media (max-width: 600px) {
+    .ide { font-size: 12px; line-height: 17px; }
+    .ide .code > span::before { width: 2ch; margin-right: 1.5ch; }
+    .ide-panel pre { padding: 8px 10px 12px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a href="index.html#top" id="top">bezaamsalu</a>
+    <nav>
+      <a href="index.html#about">About</a>
+      <a href="index.html#projects" class="current">Projects</a>
+      <a href="index.html#interests">Interests</a>
+      <a href="mailto:bezaaa5@gmail.com">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="moon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" fill="currentColor"/></svg><svg class="sun" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </header>
+
+  <h1>Spotify to Apple Music: a Python library</h1>
+  <p>A Python library and command-line tool that copies your Spotify playlists into your Apple Music library. I first released it in 2023 and rebuilt it in 2026 with a command-line tool, batched API calls and a full test suite.</p>
+
+  <dl>
+    <dt>Role</dt><dd>Author and maintainer</dd>
+    <dt>Year</dt><dd>2023–2026</dd>
+    <dt>Built with</dt><dd>Python, Spotify Web API, Apple Music API</dd>
+    <dt>Status</dt><dd>Open source, MIT licence</dd>
+  </dl>
+
+  <a class="bar" href="https://github.com/Beza4598/spotify_apple_converter" target="_blank" rel="noopener">
+    <svg class="arrow" width="29" height="20" viewBox="0 0 29 20" aria-hidden="true"><path d="M7 8.75H18" stroke="#000" stroke-width="1.1"/><path d="M17.5 6.6L22 8.75L17.5 10.9Z" fill="#000"/></svg><span class="label">Read the code on GitHub</span>
+  </a>
+  <a class="bar" href="https://spotify-apple-converter.readthedocs.io/en/latest/" target="_blank" rel="noopener">
+    <svg class="arrow" width="29" height="20" viewBox="0 0 29 20" aria-hidden="true"><path d="M7 8.75H18" stroke="#000" stroke-width="1.1"/><path d="M17.5 6.6L22 8.75L17.5 10.9Z" fill="#000"/></svg><span class="label">Read the docs</span>
+  </a>
+
+  <figure>
+    <div class="ide" role="img" aria-label="Mockup of a code editor. A short Python script calls transfer_single_playlist with a Spotify playlist link. The terminal below shows the run: 41 of 43 songs added, two songs not on Apple Music listed by name, one local file skipped, and a link to the new Apple Music playlist.">
+      <div class="ide-title"><i></i><i></i><i></i><span>transfer.py — spotify_apple_converter</span></div>
+      <div class="ide-tabs"><span class="on">transfer.py</span><span>.env</span></div>
+<pre class="code"><span><span class="k">from</span> spotify_to_apple <span class="k">import</span> SpotifyClient</span><span></span><span>client = SpotifyClient(path=<span class="s">"AuthKey.p8"</span>)</span><span></span><span><span class="c"># Match every song by its ISRC, then copy the playlist</span></span><span>result = client.transfer_single_playlist(</span><span>    <span class="s">"https://open.spotify.com/playlist/5p1MWp58nGHAryTnJdmFCb"</span></span><span>)</span><span></span><span><span class="k">for</span> track <span class="k">in</span> result.unmatched:</span><span>    print(<span class="s">"Add by hand:"</span>, track)</span></pre>
+      <div class="ide-panel">
+        <div class="ide-tabs"><span>Problems</span><span>Output</span><span class="on">Terminal</span></div>
+<pre><span class="p">$</span> python transfer.py
+
+Transferring 'Road Trip'
+Added 41 of 43 songs
+<span class="m">  not on Apple Music: Some Song - Some Artist</span>
+<span class="m">  not on Apple Music: Another Song - Another Artist</span>
+<span class="m">  skipped 1 local files, podcast episodes or unavailable tracks</span>
+Apple Music playlist: https://music.apple.com/library/playlist/p.XXXXXXXXXXXXXX
+Add by hand: Some Song - Some Artist
+Add by hand: Another Song - Another Artist
+<span class="p">$</span> <span class="cursor"></span></pre>
+      </div>
+      <div class="ide-status"><span>main</span><span>Python 3.12</span><span>UTF-8</span></div>
+    </div>
+    <figcaption>A mockup of a transfer, using the library's real output.</figcaption>
+  </figure>
+
+  <h2>Key details</h2>
+  <p><b>Matching.</b> Searching by title and artist often finds the wrong version: a live take, a remaster, a cover. Instead, every song is matched by its ISRC, the code that identifies one specific recording, so the Apple Music copy is the same recording.</p>
+  <p><b>Reliability.</b> It looks up 25 songs per request and adds them in batches, in the original order. If Apple rejects a batch, those songs are retried one by one. It waits out rate limits and refreshes tokens before they expire.</p>
+  <p><b>Clear results.</b> Each transfer lists what was added, what couldn't be matched and what was skipped. A dry run shows the matches without changing anything.</p>
+  <p><b>Built to last.</b> Tests, CI, coverage tracking, type hints and documentation. Version 0.3 also moved to the new endpoints Spotify introduced in February 2026.</p>
+
+  <a class="bar" href="index.html#projects">
+    <svg class="arrow" width="29" height="20" viewBox="0 0 29 20" aria-hidden="true" style="transform: scaleX(-1)"><path d="M7 8.75H18" stroke="#000" stroke-width="1.1"/><path d="M17.5 6.6L22 8.75L17.5 10.9Z" fill="#000"/></svg><span class="label">Back to projects</span>
+  </a>
+
+  <p id="contact">Find me on <a href="https://x.com/bezaamsaluu" target="_blank" rel="noopener">Twitter</a>, <a href="https://github.com/Beza4598" target="_blank" rel="noopener">GitHub</a> and <a href="https://www.linkedin.com/in/bezaamsalu" target="_blank" rel="noopener">LinkedIn</a>, or email me at <a href="mailto:bezaaa5@gmail.com">bezaaa5@gmail.com</a>.</p>
+</main>
+<script src="site.js"></script>
+</body>
+</html>
