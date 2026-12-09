@@ -11,8 +11,8 @@
   --muted: #6b6b6b;
   --faint: #9a9a9a;
   --border: #e2e2e2;
-  --hover: #d6e4ff;       /* light blue: the only hover colour */
-  --hover-dark: #a9c4f2;
+  --hover: #4fb3ff;       /* Safari-style bright blue: the only hover colour */
+  --hover-dark: #2a95ea;
 }
 /* dark mode borrows from the Bloomberg Terminal: black screen, amber highlights */
 html[data-theme="dark"] {
@@ -32,7 +32,7 @@ html[data-theme="dark"] {
 html[data-theme="dark"] a.current { color: var(--accent); }
 html[data-theme="dark"] h2::before { color: var(--accent); }
 
-/* hover highlight (light blue, or amber in dark mode), with black text so it reads in both modes */
+/* hover highlight (bright blue, or amber in dark mode), with black text so it reads in both modes */
 html a:hover, html a.bar:hover, html .theme-toggle:hover { background: var(--hover); color: #000; }
 html a.bar:hover .arrow { background: var(--hover-dark); }
 a.bar { color: var(--fg); }
